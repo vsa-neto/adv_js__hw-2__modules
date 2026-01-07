@@ -1,6 +1,7 @@
 import path from 'path';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
 
 import { fileURLToPath } from 'url';
 
@@ -11,7 +12,7 @@ export default {
     // mode: 'production',
 
     devServer: {
-        port: 9000, //Выбранный мной порт 9000
+        port: 9000, // Выбранный мной порт 9000
     },
     entry: './src/index.js',
     output: {
@@ -35,6 +36,13 @@ export default {
                     MiniCssExtractPlugin.loader, "css-loader"
                 ],
             }
+        ],
+    },
+    optimization: {
+        minimize: true,
+        minimizer: [
+            `...`,
+            new CssMinimizerPlugin(),
         ],
     },
     plugins: [
